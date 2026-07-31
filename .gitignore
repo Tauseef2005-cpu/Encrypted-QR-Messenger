@@ -1,0 +1,38 @@
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv/
+
+# Streamlit config
+.streamlit/secrets.toml
+
+# Databases
+database/*.db
+*.sqlite3
+*.db
+
+# Encrypted payloads & storage
+encrypted/*
+!encrypted/.gitkeep
+generated_qr/*
+!generated_qr/.gitkeep
+uploads/*
+!uploads/.gitkeep
+temp/*
+!temp/.gitkeep
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp

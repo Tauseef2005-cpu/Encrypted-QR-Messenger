@@ -1,0 +1,281 @@
+/* =========================================================
+   ⚡ ENCRYPTED QR MESSENGER - CYBERPUNK / GLASSMORPHISM CSS
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root {
+    --bg-dark: #080911;
+    --bg-card: rgba(18, 21, 38, 0.75);
+    --bg-card-hover: rgba(26, 31, 56, 0.85);
+    --border-glow: rgba(0, 243, 255, 0.25);
+    --border-glow-purple: rgba(157, 78, 221, 0.3);
+    
+    --neon-cyan: #00f3ff;
+    --neon-purple: #9d4edd;
+    --neon-blue: #3a86ff;
+    --neon-pink: #ff007f;
+    --neon-green: #00ff66;
+    --neon-red: #ff2a5f;
+    
+    --text-main: #f0f3fe;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+    
+    --font-heading: 'Orbitron', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-code: 'JetBrains Mono', monospace;
+}
+
+/* Global Container Styling */
+.stApp {
+    background-color: var(--bg-dark);
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(0, 243, 255, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(157, 78, 221, 0.08) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(15, 23, 42, 0.9) 0px, transparent 70%);
+    background-attachment: fixed;
+    color: var(--text-main);
+    font-family: var(--font-body);
+}
+
+/* Sidebar Customization */
+[data-testid="stSidebar"] {
+    background-color: rgba(10, 12, 22, 0.92) !important;
+    border-right: 1px solid var(--border-glow) !important;
+    backdrop-filter: blur(16px);
+}
+
+[data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3 {
+    font-family: var(--font-heading) !important;
+    color: var(--neon-cyan) !important;
+    letter-spacing: 1px;
+}
+
+/* Cyber Banner Header */
+.cyber-hero-container {
+    background: linear-gradient(135deg, rgba(18, 21, 38, 0.9) 0%, rgba(26, 16, 48, 0.85) 100%);
+    border: 1px solid var(--border-glow);
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 32px 0 rgba(0, 243, 255, 0.1), inset 0 0 20px rgba(0, 243, 255, 0.05);
+    backdrop-filter: blur(12px);
+    position: relative;
+    overflow: hidden;
+}
+
+.cyber-hero-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--neon-cyan), var(--neon-purple), transparent);
+    animation: cyber-scan 4s linear infinite;
+}
+
+@keyframes cyber-scan {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+.cyber-title {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 900;
+    background: linear-gradient(90deg, #ffffff 0%, var(--neon-cyan) 50%, var(--neon-purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+    letter-spacing: 1.5px;
+    margin-bottom: 0.5rem;
+}
+
+.cyber-tagline {
+    font-family: var(--font-body);
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+}
+
+/* Glassmorphism Cyber Cards */
+.cyber-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glow);
+    border-radius: 14px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(12px);
+    transition: all 0.3s ease-in-out;
+    margin-bottom: 1.25rem;
+}
+
+.cyber-card:hover {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 6px 28px rgba(0, 243, 255, 0.25);
+    transform: translateY(-2px);
+}
+
+.cyber-card-purple {
+    border-color: var(--border-glow-purple);
+}
+.cyber-card-purple:hover {
+    border-color: var(--neon-purple);
+    box-shadow: 0 6px 28px rgba(157, 78, 221, 0.3);
+}
+
+/* Stat Cards */
+.stat-card {
+    background: linear-gradient(145deg, rgba(18, 21, 38, 0.8), rgba(12, 14, 26, 0.9));
+    border: 1px solid rgba(0, 243, 255, 0.2);
+    border-radius: 12px;
+    padding: 1.25rem 1rem;
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+.stat-value {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 12px rgba(0, 243, 255, 0.4);
+    margin-top: 0.25rem;
+}
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+/* Cyber Badges & Chips */
+.cyber-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-family: var(--font-heading);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.cyber-badge-active {
+    background: rgba(0, 255, 102, 0.15);
+    color: var(--neon-green);
+    border: 1px solid var(--neon-green);
+    box-shadow: 0 0 8px rgba(0, 255, 102, 0.3);
+}
+
+.cyber-badge-expired {
+    background: rgba(255, 42, 95, 0.15);
+    color: var(--neon-red);
+    border: 1px solid var(--neon-red);
+    box-shadow: 0 0 8px rgba(255, 42, 95, 0.3);
+}
+
+.cyber-badge-one-time {
+    background: rgba(157, 78, 221, 0.2);
+    color: var(--neon-purple);
+    border: 1px solid var(--neon-purple);
+    box-shadow: 0 0 8px rgba(157, 78, 221, 0.3);
+}
+
+/* Custom Button Styling */
+div.stButton > button {
+    background: linear-gradient(135deg, rgba(0, 243, 255, 0.15) 0%, rgba(157, 78, 221, 0.2) 100%) !important;
+    border: 1px solid var(--neon-cyan) !important;
+    color: #ffffff !important;
+    font-family: var(--font-heading) !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px !important;
+    padding: 0.6rem 1.4rem !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.2) !important;
+    text-transform: uppercase !important;
+}
+
+div.stButton > button:hover {
+    background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 100%) !important;
+    color: #000000 !important;
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.6) !important;
+    transform: translateY(-2px) !important;
+}
+
+div.stDownloadButton > button {
+    background: linear-gradient(135deg, rgba(0, 255, 102, 0.2) 0%, rgba(0, 243, 255, 0.2) 100%) !important;
+    border: 1px solid var(--neon-green) !important;
+    color: #ffffff !important;
+    font-family: var(--font-heading) !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px !important;
+    border-radius: 8px !important;
+    box-shadow: 0 0 10px rgba(0, 255, 102, 0.2) !important;
+}
+
+div.stDownloadButton > button:hover {
+    background: var(--neon-green) !important;
+    color: #000000 !important;
+    box-shadow: 0 0 20px rgba(0, 255, 102, 0.6) !important;
+}
+
+/* Custom Text Inputs & Textareas */
+.stTextInput input, .stTextArea textarea, .stSelectbox select {
+    background-color: rgba(12, 14, 26, 0.8) !important;
+    border: 1px solid var(--border-glow) !important;
+    color: var(--text-main) !important;
+    border-radius: 8px !important;
+    font-family: var(--font-body) !important;
+}
+
+.stTextInput input:focus, .stTextArea textarea:focus {
+    border-color: var(--neon-cyan) !important;
+    box-shadow: 0 0 12px rgba(0, 243, 255, 0.4) !important;
+}
+
+/* Locked Container Animation */
+.locked-box {
+    text-align: center;
+    padding: 3rem 2rem;
+    border: 2px dashed var(--neon-purple);
+    border-radius: 16px;
+    background: rgba(18, 21, 38, 0.6);
+    box-shadow: 0 0 30px rgba(157, 78, 221, 0.2);
+    animation: lock-pulse 3s infinite alternate;
+}
+
+@keyframes lock-pulse {
+    0% { border-color: rgba(157, 78, 221, 0.4); box-shadow: 0 0 15px rgba(157, 78, 221, 0.1); }
+    100% { border-color: var(--neon-cyan); box-shadow: 0 0 30px rgba(0, 243, 255, 0.3); }
+}
+
+.locked-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+    filter: drop-shadow(0 0 15px var(--neon-cyan));
+}
+
+/* Decrypted Box Styling */
+.decrypted-box {
+    background: rgba(10, 25, 20, 0.85);
+    border: 1px solid var(--neon-green);
+    border-radius: 14px;
+    padding: 2rem;
+    box-shadow: 0 0 30px rgba(0, 255, 102, 0.2);
+}
+
+/* Footer styling */
+.cyber-footer {
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 4rem;
+    border-top: 1px solid var(--border-glow);
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    font-family: var(--font-code);
+}
